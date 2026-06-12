@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Kelaaaaaaaaaaa 🎉</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastelPink: '#FFF0F5',
+                        pastelLilac: '#E8DEF8',
+                        softLavender: '#F3E8FF',
+                        sweetPink: '#FFB6C1',
+                        accentPurple: '#8B5CF6',
+                        darkPurple: '#4C1D95',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .floating-heart {
+            position: absolute;
+            animation: floatUp 4s ease-in-out infinite;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .retro-photo-frame {
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .retro-photo-frame:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-pastelPink text-gray-800 font-sans selection:bg-pastelLilac selection:text-darkPurple overflow-x-hidden min-h-screen relative">
+
+    <!-- Welcome Gate (Menghindari Pemblokiran Autoplay Musik oleh Browser HP) -->
+    <div id="welcome-gate" class="fixed inset-0 bg-gradient-to-br from-pastelPink via-softLavender to-pastelLilac z-50 flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+        <div class="absolute w-72 h-72 bg-sweetPink/30 rounded-full blur-3xl opacity-60"></div>
+        <div class="bg-white/80 backdrop-blur-md p-8 md:p-10 rounded-3xl border border-pink-100 shadow-2xl max-w-sm w-full relative z-10 space-y-6 transform scale-100 transition-transform">
+            <div class="text-6xl animate-bounce">💌</div>
+            <div class="space-y-2">
+                <h2 class="text-2xl font-extrabold text-gray-950">Haii Kelaa! ✨</h2>
+                <p class="text-sm text-gray-500 leading-relaxed font-medium">ada surat n kuis yang spesial bwt km yang baru aja 16 taun nii, buka dong kelaa!</p>
+            </div>
+            <button onclick="unlockWebsite()" class="w-full bg-accentPurple text-white py-4 rounded-2xl font-bold hover:bg-opacity-90 active:scale-95 transition-all shadow-lg shadow-purple-200 flex items-center justify-center space-x-2">
+                <span>Buka Surat & Musik 🎵</span>
+            </button>
+            <p class="text-[10px] text-gray-400 font-medium">lagunya pake ini yakk: #Eeeaa - Coboy Junior 🧁🐜
+           </p>
+        </div>
+    </div>
+
+    <!-- Canvas untuk Efek Confetti -->
+    <canvas id="confetti" class="confetti-canvas"></canvas>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- AUDIO (Masih lokal sementara, habis ini kita ubah online) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="ssstik.io_1781238520059.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Player Indicator (Interactive Button) -->
+    <button onclick="toggleMusic()" id="music-btn" class="fixed bottom-6 right-6 z-40 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-full shadow-lg border border-purple-100 flex items-center space-x-3 hover:scale-105 transition-all">
+        <div class="flex space-x-1 items-end h-4" id="wave-bars">
+            <span class="w-1 bg-accentPurple rounded-full h-3"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-4"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-2"></span>
+            <span class="w-1 bg-accentPurple rounded-full h-3.5"></span>
+        </div>
+        <span id="music-status-text" class="text-xs font-semibold tracking-wide text-gray-600">#Eeeaa 🎵</span>
+    </button>
+
+    <!-- Header / Navbar -->
+    <nav class="max-w-4xl mx-auto px-6 py-6 flex justify-between items-center relative z-10">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">🧸</span>
+            <span class="font-extrabold text-lg tracking-tight text-accentPurple">buat kelaa.</span>
+        </div>
+        <span class="bg-white/80 backdrop-blur-sm border border-pink-100 px-4 py-1.5 rounded-full text-xs font-bold text-accentPurple shadow-sm">
+            📅 15 Juni • 16th Birthday
+        </span>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="max-w-3xl mx-auto px-6 pb-24 relative z-10 opacity-30 blur-sm transition-all duration-700">
+
+        <!-- 1. Foto Utama Kela (1:1) -->
+        <section class="flex flex-col items-center text-center pt-8 pb-12">
+            <div class="retro-photo-frame bg-white p-4 pb-12 rounded-3xl max-w-sm w-full border border-pink-100 transform -rotate-2 mb-8 relative">
+                <!-- Frame Foto 1:1 -->
+                <div class="aspect-square w-full rounded-2xl overflow-hidden bg-purple-50 relative" id="photo-container">
+                    <!-- FOTO SUDAH ONLINE DI SINI -->
+                    <img src="https://i.imgur.com/GcMtM4m.jpeg" id="kela-photo" alt="[Foto Kela]" class="w-full h-full object-cover block" onerror="handleImageError(this)">
+                    <span class="absolute top-3 left-3 bg-black/40 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full">
+                        ✨ ini kecannnn😝
+                    </span>
+                </div>
+                <!-- Polaroid Note style text -->
+                <div class="mt-6 text-center">
+                    <p class="font-bold text-gray-700 text-lg leading-relaxed font-serif tracking-wider">Keyla Aizah Puteri 🎈</p>
+                    <p class="text-xs text-accentPurple font-semibold tracking-widest mt-1 uppercase">"Sweet Sixteen"</p>
+                </div>
+                <div class="absolute -top-3 -right-3 text-4xl transform rotate-12">👑</div>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">
+                    Met Ultah, <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentPurple to-pink-500">Kelaa! 🥳🎉</span>
+                </h1>
+                <p class="text-sm text-gray-500 font-medium max-w-md mx-auto">
+                    Scroll ke bawah pelan pelan yak kel, ada sesuatu yang khusus dibikin spesial buat nemenin hari lahir kamu yang ke-16 ini nii!! 
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Ucapan Tulus dari Adit -->
+        <section class="bg-white/90 backdrop-blur-md rounded-3xl border border-pink-100 p-8 md:p-10 shadow-xl space-y-6 relative overflow-hidden my-12">
+            <!-- Decorative Ribbon -->
+            <div class="absolute top-0 right-0 bg-gradient-to-bl from-sweetPink to-accentPurple text-white px-8 py-1.5 transform rotate-45 translate-x-8 translate-y-4 text-[10px] font-bold tracking-widest uppercase">
+                Tulus bgt
+            </div>
+            
+            <div class="flex items-center space-x-3 text-accentPurple">
+                <span class="text-2xl">💌</span>
+                <h2 class="text-lg font-extrabold tracking-wide uppercase">Pesan buat Kela</h2>
+            </div>
+
+            <!-- Letter Content -->
+            <div class="text-gray-700 leading-relaxed space-y-5 font-medium text-base">
+                <p>
+                    ak ngga jago bikin ucapan ultah..., but ada satu hal yang ak syukuri bgt saat ak masuk SMA yaituuuu bisa kenal kamuu
+                </p>
+                <p>
+                    makasii uda buat smw cerita, candaan, keluhan, n waktu yang kita lewatinn kerasa seruuu bgtt. Maybe buat beberapa orang itu hal kecill, tapi buat ak banyak momen yg gabakal aku lupainn 🥺
+                </p>
+                <p>
+                    semoga hari hari saat kamu uda 16 taun jadi lebih baikk buat km yaaa. Dan semoga kamu selalu inget kalo masii banyak orang yang peduli bgtt sm kamuu. <span class="text-accentPurple font-bold">(kaya ak 😝)</span>
+                </p>
+                <p class="font-bold text-gray-900 text-lg">
+                    bahagia teruss kelaa.
+                </p>
+                <p>
+                    soalnya dunia uda beruntung bgtt bisa punya kamu, dan ak juga beruntung kalii bisa kenal n deket sm kamuu
+                </p>
+                <p class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accentPurple to-pink-500 pt-2">
+                    hbd kelaaaaaaaaaaa 🍰🎈✨
+                </p>
+            </div>
+
+            <div class="pt-6 border-t border-purple-50 flex justify-between items-center text-xs text-gray-400">
+                <span>Dari: adiy culers🥶</span>
+                <span>Untuk: kela demit🙀</span>
+            </div>
+        </section>
+
+        <!-- 3. Kuis Kompak (Interactive Friend Quiz) -->
+        <section class="bg-white rounded-3xl border border-pink-100 shadow-xl p-6 md:p-10 my-12 relative">
+            <div class="text-center space-y-3 mb-8">
+                <span class="text-4xl">🎮</span>
+                <h2 class="text-2xl font-extrabold text-gray-900">ada kuis random nii buat tw seberapa deket siee kita niee?!!😳</h2>
+                <p class="text-xs text-gray-500 max-w-sm mx-auto font-medium">gausa takut salah kel, kuis ini dibuat khusus buat buktiin ke gaje an dan kejametan kita niiie!🤨</p>
+            </div>
+
+            <div id="quiz-container" class="min-h-[280px] flex flex-col justify-between">
+                <!-- Question View -->
+                <div id="quiz-content" class="space-y-6">
+                    <div class="flex justify-between items-center text-xs text-accentPurple font-bold tracking-wider uppercase">
+                        <span>Kuis Spesial Kela</span>
+                        <span id="quiz-progress">1 dari 3</span>
+                    </div>
+                    <h3 id="quiz-question" class="text-lg md:text-xl font-bold text-gray-800">...</h3>
+                    <div class="grid grid-cols-1 gap-3 pt-2" id="quiz-options">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Result View -->
+                <div id="quiz-result" class="hidden text-center space-y-6 py-6">
+                    <div class="text-6xl animate-bounce">🎁🎟️</div>
+                    <h3 class="text-2xl font-extrabold text-gray-900">Selamat Kela! Kamu Lulus Kuisnya! 🥳</h3>
+                    <p class="text-gray-600 text-sm max-w-sm mx-auto">karena kamu sukses menjawab semua pertanyaan gaje ini dengan sangat luar biasa, kamu berhak mendapatkan hadiah voucher eksklusif ini!</p>
+                    
+                    <!-- Voucher Box -->
+                    <div class="bg-gradient-to-r from-softLavender to-pastelPink border-2 border-dashed border-accentPurple rounded-3xl p-6 text-left my-6 relative overflow-hidden shadow-md max-w-md mx-auto">
+                        <div class="absolute top-2 right-2 text-4xl opacity-10">🏃‍♂️💨</div>
+                        <span class="text-[10px] font-extrabold uppercase text-accentPurple tracking-widest bg-white px-2.5 py-1 rounded-full shadow-sm">🎫 Kado Spesial Adit</span>
+                        <h4 class="text-xl font-black text-gray-800 mt-3">"Kela bisa ngajak adit lari sepuasnyaa😤"</h4>
+                        <p class="text-xs text-gray-500 mt-2 font-medium">Berlaku selamanya tanpa ada masa kedaluwarsa. Tunjukkan screenshot voucher ini ke Adit buat penukaran langsung!</p>
+                        <div class="mt-5 flex justify-between items-center text-[9px] text-gray-400 font-bold">
+                            <span>KODE VOUCHER: LARISAMAADITSEPUASNYA</span>
+                            <span>Status: Aktif</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 italic">"gak boleh nolak yak kel, kan uda dapet vouchernya! 😝"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-12 text-gray-400 text-xs space-y-2">
+            <p>Dibuat khusus dengan ketikan penuh ketulusan oleh Adit.</p>
+            <p>© 2026 Kela's Sweet Sixteen Birthday Page • Diiringi lagu "#Eeeaa" - Coboy Junior 🧁🐜</p>
+        </footer>
+
+    </main>
+
+    <!-- Custom Alert Modal untuk Jawaban Benar -->
+    <div id="alert-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl text-center transform scale-95 transition-transform duration-300">
+            <div class="text-5xl mb-3">✅✨</div>
+            <h4 class="text-lg font-extrabold text-gray-900" id="alert-title">Bener Banget!</h4>
+            <p class="text-xs text-gray-600 mt-2 leading-relaxed font-medium" id="alert-message">...</p>
+            <button onclick="closeAlert()" class="mt-4 w-full bg-accentPurple text-white py-2.5 rounded-xl text-xs font-bold hover:bg-opacity-90 transition-all shadow">
+                Lanjut Kuis ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Logika Website -->
+    <script>
+        // --- 1. DETEKTOR FOTO ---
+        function handleImageError(img) {
+            console.log("Foto gagal dimuat.");
+        }
+
+        // --- 2. SCRIPT AUDIO BACKGROUND PLAYER ---
+        const bgMusic = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                updateWaveAnimation(true);
+                document.getElementById('music-status-text').innerText = "#Eeeaa 🎵";
+            }).catch(err => {
+                console.log("Pemutaran musik ditangguhkan oleh sistem browser HP.");
+                document.getElementById('music-status-text').innerText = "Ketuk untuk Putar 🎵";
+                updateWaveAnimation(false);
+            });
+        }
+
+        function toggleMusic() {
+            const musicStatusText = document.getElementById('music-status-text');
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                musicStatusText.innerText = "#Eeeaa nya brenti 🔇";
+                updateWaveAnimation(false);
+            } else {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicStatusText.innerText = "#Eeeaa 🎵";
+                    updateWaveAnimation(true);
+                }).catch(err => {
+                    musicStatusText.innerText = "Gagal memuat MP3 ⚠️";
+                });
+            }
+        }
+
+        // --- 3. UNLOCK WEBSITE ---
+        function unlockWebsite() {
+            const gate = document.getElementById('welcome-gate');
+            gate.classList.add('opacity-0', 'pointer-events-none');
+            
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.remove('opacity-30', 'blur-sm');
+
+            playMusic();
+            triggerConfetti();
+        }
+
+        // Sisanya adalah script animasi tetap sama...
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let confetti = [];
+        const confettiCount = 100;
+        const colors = ['#8B5CF6', '#FFB6C1', '#F3E8FF', '#FFC107', '#0F9D58'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 3 + 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 4 - 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y += this.speed;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            confetti = [];
+            for (let i = 0; i < confettiCount; i++) {
+                confetti.push(new ConfettiParticle());
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach((p) => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        function triggerConfetti() {
+            initConfetti();
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartEmojis = ['💖', '✨', '🧸', '🤍', '🌸'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart text-xl';
+                heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 600);
+        }
+
+        window.onload = function() {
+            initConfetti();
+            animateConfetti();
+            createHearts();
+        };
+
+        const quizQuestions = [
+            {
+                question: "km tw nggaa, awal kita deket tu gegara apasiee? 🧐🧐",
+                options: [
+                    { text: "Motor kamu", response: "Wkwkwk ini juga sih, tapi ada tragedi yang lebih melegenda..." },
+                    { text: "Kela gabisa standar 2 motor", response: "Nah ini dia! Tragedi standar dua motor yang melegenda bawa berkah!" },
+                    { text: "Ditolongin std 2 sama aditt 😝", response: "gentleman bgt kan aku tuu waktu nolongin kamu dulu? 😎" },
+                    { text: "Semua bener", response: "bener semua donk! Takdir emank lucu,bisa bisanya berawal dari standar motor!" }
+                ]
+            },
+            {
+                question: "Kalo Adit ngajak Kela ngobrol, Kela jawabnya apaa siee??",
+                options: [
+                    { text: "apasih", response: "singkat padat dan sangat.. gajj..gemess..yak kel...🧐" },
+                    { text: "gaje", response: "gaje gaje gini tapi kamu tetep seneng dengerin yekan? 😝" },
+                    { text: "hah", response: "biasanya pas pulang bareng tu, hah hah🙄,bolongin aja tu helm..😝" },
+                    { text: "bener smw, karna kela emank gaje", response: "bener semua! emank kela tu definisi orank ter..gaje tapi ter..gemes!😈" }
+                ]
+            },
+            {
+                question: "abis jawab semua pertanyaan tadi, hal yang paling kamu syukuri setelah masuk SAGO itu apa yakk??🧐🧐",
+                options: [
+                    { text: "ketemu aku", response: "Ih manis bgt! samaan kita, aku juga bersyukur bgt ketemu kamu." },
+                    { text: "jadi kenal adit", response: "Kenal cowok sekeren adittt emank sebuah pencapaian hidup yakann kel ehehe😝" },
+                    { text: "bisa deket sm adit", response: "bisa sedekat ini adalah momen terbaik sepanjang SMA siee!!🤯" },
+                    { text: "semua bener, karna emnk bener smw😎", response: "Bener semua la yakk! gausa dipikir pusing, yang penting kita sedeket sekarang😚😚" }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion() {
+            const currentQ = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-question').innerText = currentQ.question;
+            document.getElementById('quiz-progress').innerText = `${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQ.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-5 py-3.5 rounded-xl border border-pink-200 bg-white hover:border-accentPurple hover:bg-pastelLilac/30 font-semibold text-sm transition-all text-gray-700 flex justify-between items-center group shadow-sm";
+                btn.innerHTML = `<span>${option.text}</span> <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accentPurple">✨</span>`;
+                btn.onclick = () => selectOption(option.response);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(responseText) {
+            triggerConfetti();
+            showAlertModal(responseText);
+        }
+
+        function showAlertModal(message) {
+            const modal = document.getElementById('alert-modal');
+            document.getElementById('alert-message').innerText = message;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+        }
+
+        function closeAlert() {
+            const modal = document.getElementById('alert-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            triggerConfetti();
+        }
+
+        function updateWaveAnimation(play) {
+            const waveBars = document.getElementById('wave-bars').children;
+            for (let bar of waveBars) {
+                if (play) {
+                    bar.classList.add('animate-bounce');
+                } else {
+                    bar.classList.remove('animate-bounce');
+                }
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
